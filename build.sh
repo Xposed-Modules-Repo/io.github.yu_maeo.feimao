@@ -14,8 +14,10 @@ WPLATFORM="$(cygpath -w "$PLATFORM")"
 WBT="$(cygpath -w "$BT")"
 
 # 版本号统一入口；LSPosed 仓库的 release tag 必须是 VersionCode-VersionName
-VC="${VERSION_CODE:-2}"
+VC="${VERSION_CODE:-3}"
 VN="${VERSION_NAME:-1.1}"
+# LSPosed 要求包名所有权可验证：必须以 io.github.<用户名> 开头
+APP_ID="io.github.yu_maeo.feimao"
 
 OUT="$ROOT/build"
 rm -rf "$OUT"
@@ -26,13 +28,13 @@ echo "==> 1/7 编译资源"
 
 echo "==> 2/7 生成清单与 R.java"
 # 手动构建需要在 manifest 里补 package 属性；源文件保持 AGP 兼容
-python - "$ROOT/app/src/main/AndroidManifest.xml" "$OUT/AndroidManifest.xml" <<'PY'
+python - "$ROOT/app/src/main/AndroidManifest.xml" "$OUT/AndroidManifest.xml" "$APP_ID" <<'PY'
 import sys, re
-src, dst = sys.argv[1], sys.argv[2]
+src, dst, pkg = sys.argv[1], sys.argv[2], sys.argv[3]
 s = open(src, encoding='utf-8').read()
 if 'package=' not in s.split('<application')[0]:
     s = s.replace('<manifest xmlns:android="http://schemas.android.com/apk/res/android">',
-                  '<manifest xmlns:android="http://schemas.android.com/apk/res/android"\n    package="com.feimao.adblock">', 1)
+                  '<manifest xmlns:android="http://schemas.android.com/apk/res/android"\n    package="' + pkg + '">', 1)
 open(dst, 'w', encoding='utf-8').write(s)
 PY
 
