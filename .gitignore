@@ -1,0 +1,16 @@
+# 构建产物
+build/
+app/build/
+.gradle/
+*.apk
+*.idsig
+
+# 本机环境
+local.properties
+
+# 编辑器
+.idea/
+*.iml
+
+# 说明：debug.keystore 必须提交进仓库
+# 发布签名一旦丢失，模块就无法覆盖升级，只能让用户卸载重装
